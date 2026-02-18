@@ -1,0 +1,49 @@
+﻿@model Product
+
+<form asp-action="Add" asp-controller="Products" method="post" asp-antiforgery="true">
+	<div class="d-grid gap-1">
+		<div class="alert-danger" asp-validation-summary="ModelOnly"></div>
+		<div>
+			<label asp-for="Name"></label>
+			<input type="text" asp-for="Name" />
+			<span asp-validation-for="Name"></span>
+		</div>
+
+		<div>
+			<label asp-for="Category"></label>
+			<input type="text" asp-for="Category" />
+			<span asp-validation-for="Category"></span>
+		</div>
+
+		<div>
+		<label asp-for="Price"></label>
+		<input type="number" asp-for="Price" />
+		<span asp-validation-for="Price"></span>
+		</div>
+
+		<div>
+		<label asp-for="TotalQuantity"></label>
+		<input type="number" asp-for="TotalQuantity" />
+		<span asp-validation-for="TotalQuantity"></span>
+		</div>
+
+		<div>
+		<label asp-for="DateAdded"></label>
+		<input type="date" asp-for="DateAdded" />
+		<span asp-validation-for="DateAdded"></span>
+		</div>
+
+		<div>
+		<label asp-for="Description"></label>
+		<textarea rows="5" asp-for="Description"></textarea>
+		<span asp-validation-for="Description"></span>
+		</div>
+
+		<button type="submit">Add</button>
+	</div>
+</form>
+
+@section Scripts{
+	<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+	<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}
